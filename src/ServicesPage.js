@@ -1,0 +1,218 @@
+import React, { useEffect } from "react";
+import { useParams, useNavigate, Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import servicesData from "./servicesData";
+
+const Container = ({ children }) => (
+  <div className="max-w-7xl mx-auto px-6">{children}</div>
+);
+
+const ServicesPage = () => {
+  const { serviceId } = useParams();
+  const navigate = useNavigate();
+  const [activeSection, setActiveSection] = React.useState(serviceId || servicesData[0].id);
+
+  // Scroll to the specific service section if serviceId is provided
+  useEffect(() => {
+    if (serviceId) {
+      setTimeout(() => {
+        const el = document.getElementById(serviceId);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 100);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [serviceId]);
+
+  // Scroll-spy: observe which section is in view
+  useEffect(() => {
+    const observers = [];
+    servicesData.forEach((service) => {
+      const el = document.getElementById(service.id);
+      if (!el) return;
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setActiveSection(service.id);
+          }
+        },
+        { rootMargin: "-200px 0px -50% 0px", threshold: 0 }
+      );
+      observer.observe(el);
+      observers.push(observer);
+    });
+    return () => observers.forEach((obs) => obs.disconnect());
+  }, []);
+
+  const scrollToSection = (id) => {
+    setActiveSection(id);
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  return (
+    <div className="font-sans">
+      {/* Navbar */}
+      <div className="fixed top-0 w-full bg-white/80 backdrop-blur-md shadow-sm z-50">
+        <Container>
+          <div className="flex justify-between items-center py-4">
+            <Link to="/" className="flex items-center gap-3">
+              <img
+                src="/images/team/small_logo.png"
+                alt="Swastik Advisors Logo"
+                className="h-10 w-10"
+              />
+              <h1 className="text-xl font-bold text-teal-700">Swastik Advisors</h1>
+            </Link>
+            <div className="hidden md:flex gap-6 items-center">
+              <Link to="/#services" className="hover:text-teal-700 transition-colors">Services</Link>
+              <Link to="/#about" className="hover:text-teal-700 transition-colors">About</Link>
+              <Link to="/#contact" className="hover:text-teal-700 transition-colors">Contact</Link>
+              <Link to="/#consultation">
+                <button className="px-6 py-3 rounded-xl font-medium transition-all duration-300 bg-teal-700 text-white hover:bg-teal-800 shadow-lg">
+                  Book Consultation
+                </button>
+              </Link>
+            </div>
+          </div>
+        </Container>
+      </div>
+
+      {/* Hero Banner */}
+      <section className="pt-28 pb-12 bg-gradient-to-br from-teal-700 via-teal-800 to-teal-900 text-white">
+        <Container>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 text-teal-200 hover:text-white transition-colors mb-6 text-sm"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+              Back to Home
+            </Link>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">Our Services</h1>
+            <p className="text-teal-100 text-lg max-w-2xl">
+              Comprehensive financial and business advisory solutions designed to
+              drive growth, efficiency, and sustainable success for your organization.
+            </p>
+          </motion.div>
+        </Container>
+      </section>
+
+      {/* Quick Navigation */}
+      <section className="py-4 bg-white border-b sticky top-[72px] z-40 shadow-sm">
+        <Container>
+          <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
+            {servicesData.map((service) => (
+              <button
+                key={service.id}
+                onClick={() => scrollToSection(service.id)}
+                className={`px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 ${activeSection === service.id
+                    ? "bg-teal-700 text-white shadow-md"
+                    : "bg-gray-100 text-gray-600 hover:bg-teal-50 hover:text-teal-700"
+                  }`}
+              >
+                {service.title}
+              </button>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Service Sections */}
+      <section className="py-16">
+        <Container>
+          <div className="space-y-24">
+            {servicesData.map((service, index) => (
+              <motion.div
+                key={service.id}
+                id={service.id}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.5 }}
+                className="scroll-mt-40"
+              >
+                <div className={`grid md:grid-cols-2 gap-12 items-start ${index % 2 !== 0 ? "md:direction-rtl" : ""}`}>
+                  {/* Content */}
+                  <div className={index % 2 !== 0 ? "md:order-2" : ""}>
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+                        {service.icon}
+                      </div>
+                      <span className="text-sm font-medium text-teal-600 bg-teal-50 px-3 py-1 rounded-full">
+                        0{index + 1}
+                      </span>
+                    </div>
+                    <h2 className="text-3xl font-bold text-gray-900 mb-4">
+                      {service.title}
+                    </h2>
+                    {service.description.split("\n\n").map((para, i) => (
+                      <p key={i} className="text-gray-600 mb-4 leading-relaxed">
+                        {para}
+                      </p>
+                    ))}
+                  </div>
+
+                  {/* Offerings Card */}
+                  <div className={`bg-gradient-to-br from-gray-50 to-teal-50/30 rounded-2xl p-8 border border-gray-100 ${index % 2 !== 0 ? "md:order-1" : ""}`}>
+                    <h3 className="font-semibold text-gray-800 mb-5 text-lg">
+                      What we offer
+                    </h3>
+                    <ul className="space-y-4">
+                      {service.offerings.map((item, i) => (
+                        <li key={i} className="flex items-start gap-3">
+                          <div className="w-5 h-5 rounded-full bg-teal-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg className="w-3 h-3 text-teal-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                            </svg>
+                          </div>
+                          <span className="text-gray-700">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <a href="/#consultation" className="block mt-8">
+                      <button className="w-full bg-teal-700 text-white py-3 rounded-xl font-medium hover:bg-teal-800 transition-all duration-300 shadow-md hover:shadow-lg active:scale-[0.98]">
+                        {service.cta} →
+                      </button>
+                    </a>
+                  </div>
+                </div>
+
+                {/* Divider */}
+                {index < servicesData.length - 1 && (
+                  <div className="border-b border-gray-100 mt-24" />
+                )}
+              </motion.div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-teal-700 text-white text-center">
+        <Container>
+          <h2 className="text-3xl font-bold mb-4">
+            Ready to Get Started?
+          </h2>
+          <p className="text-teal-100 mb-8 max-w-xl mx-auto">
+            Let's discuss how we can help your business grow. Book a free consultation today.
+          </p>
+          <a href="/#consultation">
+            <button className="px-8 py-4 bg-white text-teal-700 rounded-xl font-semibold hover:bg-teal-50 transition-all duration-300 shadow-lg">
+              Book a Consultation
+            </button>
+          </a>
+        </Container>
+      </section>
+    </div>
+  );
+};
+
+export default ServicesPage;
