@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import servicesData from "./servicesData";
 
@@ -9,7 +9,7 @@ const Container = ({ children }) => (
 
 const ServicesPage = () => {
   const { serviceId } = useParams();
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const [activeSection, setActiveSection] = React.useState(serviceId || servicesData[0].id);
 
   // Scroll to the specific service section if serviceId is provided
@@ -114,8 +114,8 @@ const ServicesPage = () => {
                 key={service.id}
                 onClick={() => scrollToSection(service.id)}
                 className={`px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 ${activeSection === service.id
-                    ? "bg-teal-700 text-white shadow-md"
-                    : "bg-gray-100 text-gray-600 hover:bg-teal-50 hover:text-teal-700"
+                  ? "bg-teal-700 text-white shadow-md"
+                  : "bg-gray-100 text-gray-600 hover:bg-teal-50 hover:text-teal-700"
                   }`}
               >
                 {service.title}
