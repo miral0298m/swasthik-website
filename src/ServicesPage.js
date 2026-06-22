@@ -64,14 +64,14 @@ const ServicesPage = () => {
                 alt="Swastik Advisors Logo"
                 className="h-10 w-10"
               />
-              <h1 className="text-xl font-bold text-teal-700">Swastik Advisors</h1>
+              <h1 className="text-2xl font-bold text-black">Swastik Advisors</h1>
             </Link>
             <div className="hidden md:flex gap-6 items-center">
-              <Link to="/#services" className="hover:text-teal-700 transition-colors">Services</Link>
-              <Link to="/#about" className="hover:text-teal-700 transition-colors">About</Link>
-              <Link to="/#contact" className="hover:text-teal-700 transition-colors">Contact</Link>
+              <Link to="/#services" className="hover:text-black transition-colors">Services</Link>
+              <Link to="/#about" className="hover:text-black transition-colors">About</Link>
+              <Link to="/#contact" className="hover:text-black transition-colors">Contact</Link>
               <Link to="/#consultation">
-                <button className="px-6 py-3 rounded-xl font-medium transition-all duration-300 bg-teal-700 text-white hover:bg-teal-800 shadow-lg">
+                <button className="px-6 py-3 rounded-xl font-medium transition-all duration-300 bg-slate-900 text-white hover:bg-black shadow-lg">
                   Book Consultation
                 </button>
               </Link>
@@ -81,7 +81,7 @@ const ServicesPage = () => {
       </div>
 
       {/* Hero Banner */}
-      <section className="pt-28 pb-12 bg-gradient-to-br from-teal-700 via-teal-800 to-teal-900 text-white">
+      <section className="pt-28 pb-12 bg-gradient-to-br from-slate-900 via-black to-slate-800 text-white">
         <Container>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -89,7 +89,7 @@ const ServicesPage = () => {
           >
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-teal-200 hover:text-white transition-colors mb-6 text-sm"
+              className="inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors mb-6 text-sm"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -97,7 +97,7 @@ const ServicesPage = () => {
               Back to Home
             </Link>
             <h1 className="text-4xl md:text-5xl font-bold mb-4">Our Services</h1>
-            <p className="text-teal-100 text-lg max-w-2xl">
+            <p className="text-slate-300 text-lg max-w-2xl">
               Comprehensive financial and business advisory solutions designed to
               drive growth, efficiency, and sustainable success for your organization.
             </p>
@@ -114,8 +114,8 @@ const ServicesPage = () => {
                 key={service.id}
                 onClick={() => scrollToSection(service.id)}
                 className={`px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 ${activeSection === service.id
-                  ? "bg-teal-700 text-white shadow-md"
-                  : "bg-gray-100 text-gray-600 hover:bg-teal-50 hover:text-teal-700"
+                  ? "bg-black text-white shadow-md"
+                  : "bg-gray-100 text-gray-600 hover:bg-slate-50 hover:text-slate-900"
                   }`}
               >
                 {service.title}
@@ -143,10 +143,10 @@ const ServicesPage = () => {
                   {/* Content */}
                   <div className={index % 2 !== 0 ? "md:order-2" : ""}>
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-xl bg-slate-50 text-slate-900 flex items-center justify-center">
                         {service.icon}
                       </div>
-                      <span className="text-sm font-medium text-teal-600 bg-teal-50 px-3 py-1 rounded-full">
+                      <span className="text-sm font-medium text-slate-900 bg-slate-50 px-3 py-1 rounded-full">
                         0{index + 1}
                       </span>
                     </div>
@@ -161,15 +161,15 @@ const ServicesPage = () => {
                   </div>
 
                   {/* Offerings Card */}
-                  <div className={`bg-gradient-to-br from-gray-50 to-teal-50/30 rounded-2xl p-8 border border-gray-100 ${index % 2 !== 0 ? "md:order-1" : ""}`}>
+                  <div className={`bg-gradient-to-br from-white to-gray-50 rounded-2xl p-8 border border-gray-100 ${index % 2 !== 0 ? "md:order-1" : ""}`}>
                     <h3 className="font-semibold text-gray-800 mb-5 text-lg">
                       What we offer
                     </h3>
                     <ul className="space-y-4">
                       {service.offerings.map((item, i) => (
                         <li key={i} className="flex items-start gap-3">
-                          <div className="w-5 h-5 rounded-full bg-teal-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <svg className="w-3 h-3 text-teal-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <div className="w-5 h-5 rounded-full bg-black flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                             </svg>
                           </div>
@@ -178,7 +178,7 @@ const ServicesPage = () => {
                       ))}
                     </ul>
                     <a href="/#consultation" className="block mt-8">
-                      <button className="w-full bg-teal-700 text-white py-3 rounded-xl font-medium hover:bg-teal-800 transition-all duration-300 shadow-md hover:shadow-lg active:scale-[0.98]">
+                      <button className="w-full bg-slate-900 text-white py-3 rounded-xl font-medium hover:bg-black transition-all duration-300 shadow-md hover:shadow-lg active:scale-[0.98]">
                         {service.cta} →
                       </button>
                     </a>
@@ -196,23 +196,26 @@ const ServicesPage = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-teal-700 text-white text-center">
-        <Container>
-          <h2 className="text-3xl font-bold mb-4">
-            Ready to Get Started?
-          </h2>
-          <p className="text-teal-100 mb-8 max-w-xl mx-auto">
-            Let's discuss how we can help your business grow. Book a free consultation today.
-          </p>
-          <a href="/#consultation">
-            <button className="px-8 py-4 bg-white text-teal-700 rounded-xl font-semibold hover:bg-teal-50 transition-all duration-300 shadow-lg">
-              Book a Consultation
-            </button>
-          </a>
-        </Container>
-      </section>
+      <section className="py-20 bg-black text-white text-center">
+          <div className="absolute inset-0 bg-gradient-to-r from-white/5 via-transparent to-transparent animate-pulse"></div>
+          <Container>
+            <h2 className="text-4xl font-bold mb-4">
+              Ready to Take the Next Step?
+            </h2>
+            <p className="text-slate-300 mb-8 max-w-2xl mx-auto">
+              Partner with experienced advisors to unlock growth, improve financial clarity, and build long-term value.
+            </p>
+            <a href="/#consultation">
+              <button
+                className="px-8 py-4 bg-white text-black rounded-xl font-semibold"
+              >
+                Schedule a Consultation
+              </button>
+            </a>
+          </Container>
+        </section>
     </div>
-  );
+  );  
 };
 
 export default ServicesPage;
