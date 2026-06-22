@@ -137,31 +137,34 @@ const ServicesPage = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.5 }}
-                className="scroll-mt-40"
+                className="scroll-mt-56"
               >
-                <div className={`grid md:grid-cols-2 gap-12 items-start ${index % 2 !== 0 ? "md:direction-rtl" : ""}`}>
-                  {/* Content */}
-                  <div className={index % 2 !== 0 ? "md:order-2" : ""}>
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-slate-50 text-slate-900 flex items-center justify-center">
-                        {service.icon}
-                      </div>
-                      <span className="text-sm font-medium text-slate-900 bg-slate-50 px-3 py-1 rounded-full">
-                        0{index + 1}
-                      </span>
+              <div className={`grid md:grid-cols-2 gap-12 items-start ${index % 2 !== 0 ? "md:[direction:rtl]" : ""}`}>
+            
+            {/* Left: Description */}
+                <div className={`flex flex-col justify-center [direction:ltr] ${index % 2 !== 0 ? "md:order-2" : ""}`}>
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="w-12 h-12 rounded-xl bg-slate-100 text-slate-900 flex items-center justify-center shadow-sm">
+                      {service.icon}
                     </div>
-                    <h2 className="text-3xl font-bold text-gray-900 mb-4">
-                      {service.title}
-                    </h2>
-                    {service.description.split("\n\n").map((para, i) => (
-                      <p key={i} className="text-gray-600 mb-4 leading-relaxed">
-                        {para}
-                      </p>
-                    ))}
+                    <span className="text-sm font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-full tracking-wide">
+                      0{index + 1}
+                    </span>
                   </div>
 
+                  <h2 className="text-3xl font-bold text-gray-900 mb-4 leading-tight">
+                    {service.title}
+                  </h2>
+
+                  {service.description.split("\n\n").map((para, i) => (
+                    <p key={i} className="text-gray-500 mb-4 leading-relaxed text-base">
+                      {para}
+                    </p>
+                  ))}
+                </div>
+
                   {/* Offerings Card */}
-                  <div className={`bg-gradient-to-br from-white to-gray-50 rounded-2xl p-8 border border-gray-100 ${index % 2 !== 0 ? "md:order-1" : ""}`}>
+                  <div className={`bg-gradient-to-br from-white to-gray-50 rounded-2xl p-8 border border-gray-100 min-h-[450px] flex flex-col justify-between ${index % 2 !== 0 ? "md:order-1" : ""}`}>
                     <h3 className="font-semibold text-gray-800 mb-5 text-lg">
                       What we offer
                     </h3>

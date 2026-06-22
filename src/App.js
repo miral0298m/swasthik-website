@@ -34,7 +34,7 @@ const Navbar = () => (
         <div className="hidden md:flex gap-6 items-center">
           <a href="/#services" className="text-gray-600 hover:text-black transition-colors">Services</a>
           <a href="/#about" className="text-gray-600 hover:text-black transition-colors">About</a>
-          <a href="/#contact" className="text-gray-600 hover:text-black transition-colors">Contact</a>
+          <a href="/#consultation" className="text-gray-600 hover:text-black transition-colors">Contact</a>
           <a href="/#consultation">
             <Button primary>Book Consultation</Button>
           </a>
@@ -107,12 +107,9 @@ const About = () => (
           <h2 className="text-4xl font-bold text-slate-900 mb-2">Modern Advisory. Timeless Trust</h2>
           <p className="text-slate-600 mb-6">Strategic financial advisory tailored for ambitious businesses.</p>
           <p className="text-gray-600">
-            By integrating deep industry knowledge with modern technology and data-driven analysis, we deliver solutions that support compliance, strengthen decision-making, and drive sustainable business growth.
-          </p>
+            Swastik Advisors is a trusted partner to businesses seeking clarity, growth, and long-term success. We combine deep financial expertise, industry knowledge, and technology-driven insights to help organizations strengthen decision-making, manage risk, and unlock new opportunities.          </p>
           <p className="text-gray-600 mt-4">
-            We leverage cutting-edge technology, advanced analytical tools, and
-            deep financial expertise to deliver solutions that are not only
-            compliant but transformative.
+            By leveraging advanced analytical tools, data-driven methodologies, and extensive financial knowledge, we deliver practical, forward-looking solutions that create long-term value for our clients.
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -171,7 +168,7 @@ const About = () => (
 
 const Services = () => {
   return (
-    <section id="services" className="py-20 bg-gray-50">
+    <section id="services" className="py-20 bg-gray-50 scroll-mt-12">
       <Container>
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">Enterprise Services</h2>
         <p className="text-gray-500 text-center mb-12 max-w-2xl mx-auto">
@@ -422,14 +419,16 @@ const BookConsultation = () => {
   return (
     <section id="consultation" className="py-20 bg-gradient-to-br from-gray-50 via-white to-gray-50">
       <Container>
-        <div className="grid md:grid-cols-2 gap-16 items-start">
+        <div className="grid md:grid-cols-2 gap-8 items-center">
           {/* Left side - Info */}
           <motion.div
+            className="h-full flex flex-col justify-center pt-16"
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900">
+            <div classname="pt-16">
+            <h2 className="text-3xl font-bold mb-3 text-gray-900">
               Book a Consultation
             </h2>
             <p className="text-gray-600 mb-8 text-lg">
@@ -475,6 +474,7 @@ const BookConsultation = () => {
                 </div>
               </div>
             </div>
+            </div>
           </motion.div>
 
           {/* Right side - Form */}
@@ -485,7 +485,7 @@ const BookConsultation = () => {
           >
             <form
               onSubmit={handleSubmit}
-              className="bg-white rounded-2xl shadow-xl p-8 space-y-5 border border-gray-100"
+              className="bg-white rounded-2xl shadow-xl p-8 space-y-5 border border-gray-100 w-full mt-8"
             >
               {submitted && (
                 <motion.div
