@@ -249,6 +249,7 @@ const Tech = () => (
 
 const Leadership = () => {
   const [selectedMember, setSelectedMember] = useState(null);
+  const isMobile = window.innerWidth < 768;
   const team = [
     { name: "Avish Minda", image: "/images/team/avi_pic.PNG", role: "Founder", 
       bio: "Avish Minda is a Chartered Accountant with experience across statutory audits, financial planning, IPO advisory, and business development, gained at a reputed Mumbai-based audit firm and a leading global professional services firm.He has worked on audits of large, diversified enterprises, with expertise in financial analysis, internal control evaluation, risk assessment, and IPO-related advisory, along with business development and strategic assignments.As Founder of Swastik Advisors, he combines technical depth with strategic insight and practical execution to deliver advisory solutions that balance compliance and growth, focused on long-term value creation."
@@ -288,6 +289,12 @@ const Leadership = () => {
               <div className="relative w-36 h-36 mx-auto mb-4 rounded-full overflow-hidden shadow-lg group cursor-pointer"
                 onMouseEnter={() => setSelectedMember(member)}
                 onMouseLeave={() => setSelectedMember(null)}
+                onClick={() =>
+                  isMobile &&
+                  setSelectedMember(
+                    selectedMember?.name === member.name ? null : member
+                  )
+                }
               >
                 <img
                   src={member.image}
@@ -302,19 +309,21 @@ const Leadership = () => {
                   className="fixed inset-0 pointer-events-none z-50">
                   <div
                     className="
-                      absolute
-                      top-1/2
-                      left-1/2
-                      -translate-x-1/2
-                      -translate-y-1/2
-                      bg-white
-                      rounded-2xl
-                      p-8
-                      max-w-lg
-                      w-full
-                      shadow-2xl
-                      pointer-events-auto
-                      "
+                    absolute z-50
+                    bg-white
+                    rounded-2xl
+                    shadow-2xl
+                    p-6
+                    w-[90vw]
+                    max-w-xl
+                    md:top-1/2
+                    md:left-1/2
+                    md:-translate-x-1/2
+                    md:-translate-y-1/2
+                    top-4
+                    left-1/2
+                    -translate-x-1/2
+                    "
                     onClick={(e) => e.stopPropagation()}
                   >
                     <img
@@ -331,7 +340,7 @@ const Leadership = () => {
                       {selectedMember.role}
                     </p>
 
-                    <p className="text-gray-700 leading-relaxed">
+                    <p className="text-gray-700 leading-relaxed text-sm md:text-base">
                       {selectedMember.bio}
                     </p>
                   </div>
