@@ -416,7 +416,7 @@ const BookConsultation = () => {
     const emailBody = encodeURIComponent(
       `Name: ${name}\nCompany: ${company || "N/A"}\nEmail: ${email}\nPhone: ${phone}\n\nHow can we help:\n${message}`
     );
-    const mailtoUrl = `mailto:Info.swastikadvisors@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+    const mailtoUrl = `mailto:contact@swastikadvisors.com?subject=${emailSubject}&body=${emailBody}`;
     window.location.href = mailtoUrl;
 
     setSubmitted(true);
@@ -454,7 +454,7 @@ const BookConsultation = () => {
                 </div>
                 <div>
                   <p className="font-semibold text-gray-800">Email Us</p>
-                  <p className="text-gray-500">Info.swastikadvisors@gmail.com</p>
+                  <p className="text-gray-500">contact@swastikadvisors.com</p>
                 </div>
               </div>
 
@@ -608,7 +608,7 @@ const Contact = () => (
       <h2 className="text-3xl font-bold mb-4">
         Let’s Start Your Transformation Journey
       </h2>
-      <p className="mb-4">Info.swastikadvisors@gmail.com</p>
+      <p className="mb-4">contact@swastikadvisors.com</p>
       <p className="mb-4">+91 9131438018</p>
       <p>Indore | Mumbai | Nagpur | Jalgaon | Bengaluru</p>
     </Container>
