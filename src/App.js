@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, useNavigate } from "react-router-dom";
 import servicesData from "./servicesData";
 import ServicesPage from "./ServicesPage";
 
@@ -19,30 +19,40 @@ const Button = ({ children, primary }) => (
   </button>
 );
 
-const Navbar = () => (
-  <div className="fixed top-0 w-full bg-white/80 backdrop-blur-md shadow-sm z-50">
-    <Container>
-      <div className="flex justify-between items-center py-4">
-        <Link to="/" className="flex items-center gap-3">
-          <img
-            src="/images/team/small_logo.png"
-            alt="Swastik Advisors Logo"
-            className="h-10 w-10"
-          />
-          <h1 className="text-xl font-bold text-black">Swastik Advisors</h1>
-        </Link>
-        <div className="hidden md:flex gap-6 items-center">
-          <a href="/#services" className="text-gray-600 hover:text-black transition-colors">Services</a>
-          <a href="/#about" className="text-gray-600 hover:text-black transition-colors">About</a>
-          <a href="/#consultation" className="text-gray-600 hover:text-black transition-colors">Contact</a>
-          <a href="/#consultation">
-            <Button primary>Book Consultation</Button>
+function Navbar() {
+  const navigate = useNavigate();
+
+  const handleHomeClick = (e) => {
+    e.preventDefault();
+    navigate("/");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return (
+    <div className="fixed top-0 w-full bg-white/80 backdrop-blur-md shadow-sm z-50">
+      <Container>
+        <div className="flex justify-between items-center py-4">
+          <a href="/" onClick={handleHomeClick} className="flex items-center gap-3">
+            <img
+              src="/images/team/small_logo.png"
+              alt="Swastik Advisors Logo"
+              className="h-10 w-10"
+            />
+            <h1 className="text-xl font-bold text-black">Swastik Advisors</h1>
           </a>
+          <div className="hidden md:flex gap-6 items-center">
+            <a href="/#services" className="text-gray-600 hover:text-black transition-colors">Services</a>
+            <a href="/#about" className="text-gray-600 hover:text-black transition-colors">About</a>
+            <a href="/#consultation" className="text-gray-600 hover:text-black transition-colors">Contact</a>
+            <a href="/#consultation">
+              <Button primary>Book Consultation</Button>
+            </a>
+          </div>
         </div>
-      </div>
-    </Container>
-  </div>
-);
+      </Container>
+    </div>
+  );
+}
 
 const Hero = () => (
   <section className="pt-32 pb-20 bg-gradient-to-br from-slate-50 via-white to-slate-100">
@@ -617,7 +627,6 @@ const Contact = () => (
 
 const HomePage = () => (
   <div className="font-sans">
-    <Navbar />
     <Hero />
     <About />
     <Services />
@@ -631,6 +640,7 @@ const HomePage = () => (
 export default function App() {
   return (
     <BrowserRouter>
+      <Navbar />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/services" element={<ServicesPage />} />

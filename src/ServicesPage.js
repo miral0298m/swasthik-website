@@ -54,31 +54,7 @@ const ServicesPage = () => {
 
   return (
     <div className="font-sans">
-      {/* Navbar */}
-      <div className="fixed top-0 w-full bg-white/80 backdrop-blur-md shadow-sm z-50">
-        <Container>
-          <div className="flex justify-between items-center py-4">
-            <Link to="/" className="flex items-center gap-3">
-              <img
-                src="/images/team/small_logo.png"
-                alt="Swastik Advisors Logo"
-                className="h-10 w-10"
-              />
-              <h1 className="text-2xl font-bold text-black">Swastik Advisors</h1>
-            </Link>
-            <div className="hidden md:flex gap-6 items-center">
-              <Link to="/#services" className="hover:text-black transition-colors">Services</Link>
-              <Link to="/#about" className="hover:text-black transition-colors">About</Link>
-              <Link to="/#contact" className="hover:text-black transition-colors">Contact</Link>
-              <Link to="/#consultation">
-                <button className="px-6 py-3 rounded-xl font-medium transition-all duration-300 bg-slate-900 text-white hover:bg-black shadow-lg">
-                  Book Consultation
-                </button>
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </div>
+      {/* Navbar is rendered globally in App.js */}
 
       {/* Hero Banner */}
       <section className="pt-28 pb-12 bg-gradient-to-br from-slate-900 via-black to-slate-800 text-white">
