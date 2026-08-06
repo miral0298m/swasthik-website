@@ -1,7 +1,5 @@
-"use client";
-
 import React, { useEffect } from "react";
-import Link from "next/link";
+import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import servicesData from "./servicesData";
 
@@ -9,7 +7,9 @@ const Container = ({ children }) => (
   <div className="max-w-7xl mx-auto px-6">{children}</div>
 );
 
-const ServicesPage = ({ serviceId }) => {
+const ServicesPage = () => {
+  const { serviceId } = useParams();
+  // const navigate = useNavigate();
   const [activeSection, setActiveSection] = React.useState(serviceId || servicesData[0].id);
 
   // Scroll to the specific service section if serviceId is provided
@@ -64,7 +64,7 @@ const ServicesPage = ({ serviceId }) => {
             animate={{ opacity: 1, y: 0 }}
           >
             <Link
-              href="/"
+              to="/"
               className="inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors mb-6 text-sm"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -74,7 +74,8 @@ const ServicesPage = ({ serviceId }) => {
             </Link>
             <h1 className="text-4xl md:text-5xl font-bold mb-4">Our Services</h1>
             <p className="text-slate-300 text-lg max-w-2xl">
-              Comprehensive financial and business advisory solutions designed to drive growth, efficiency, and sustainable success for your organization.
+              Comprehensive financial and business advisory solutions designed to
+              drive growth, efficiency, and sustainable success for your organization.
             </p>
           </motion.div>
         </Container>
@@ -157,10 +158,7 @@ const ServicesPage = ({ serviceId }) => {
                     </ul>
                     <a href="/#consultation" className="block mt-8">
                       <button className="w-full bg-slate-900 text-white py-3 rounded-xl font-medium hover:bg-black transition-all duration-300 shadow-md hover:shadow-lg active:scale-[0.98]">
-                        <span dir="ltr" className="inline-flex items-center gap-2">
-                          <span>{service.cta}</span>
-                          <span aria-hidden="true">→</span>
-                        </span>
+                        {service.cta} →
                       </button>
                     </a>
                   </div>
