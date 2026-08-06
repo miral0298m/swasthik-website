@@ -1,6 +1,10 @@
-import React, { useState } from "react";
+"use client";
+
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { BrowserRouter, Routes, Route, Link, useNavigate } from "react-router-dom";
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
 import servicesData from "./servicesData";
 import ServicesPage from "./ServicesPage";
 
@@ -20,26 +24,21 @@ const Button = ({ children, primary }) => (
 );
 
 function Navbar() {
-  const navigate = useNavigate();
-
-  const handleHomeClick = (e) => {
-    e.preventDefault();
-    navigate("/");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
     <div className="fixed top-0 w-full bg-white/80 backdrop-blur-md shadow-sm z-50">
       <Container>
         <div className="flex justify-between items-center py-4">
-          <a href="/" onClick={handleHomeClick} className="flex items-center gap-3">
-            <img
+          <Link href="/" className="flex items-center gap-3">
+            <Image
               src="/images/team/small_logo.png"
               alt="Swastik Advisors Logo"
+              width={346}
+              height={348}
+              sizes="40px"
               className="h-10 w-10"
             />
-            <h1 className="text-xl font-bold text-black">Swastik Advisors</h1>
-          </a>
+            <span className="text-xl font-bold text-black">Swastik Advisors</span>
+          </Link>
           <div className="hidden md:flex gap-6 items-center">
             <a href="/#services" className="text-gray-600 hover:text-black transition-colors">Services</a>
             <a href="/#about" className="text-gray-600 hover:text-black transition-colors">About</a>
@@ -98,9 +97,13 @@ const Hero = () => (
           className="relative rounded-3xl shadow-2xl overflow-hidden border border-gray-100"
         >
           <div className="absolute -inset-4 bg-slate-200/30 blur-3xl rounded-full" />
-          <img
+          <Image
             src="/images/team/swasthik_banner.PNG"
             alt="Swastik Advisors Banner"
+            width={1536}
+            height={1024}
+            sizes="(min-width: 768px) 50vw, 100vw"
+            priority
             className="w-full h-full object-cover"
           />
         </motion.div>
@@ -208,7 +211,7 @@ const Services = () => {
                 {service.shortDesc}
               </p>
               <Link
-                to={`/services/${service.id}`}
+                href={`/services/${service.id}`}
                 className="inline-flex items-center gap-1.5 text-black font-medium text-sm hover:gap-3 transition-all duration-300"
               >
                 Learn More
@@ -259,7 +262,14 @@ const Tech = () => (
 
 const Leadership = () => {
   const [selectedMember, setSelectedMember] = useState(null);
-  const isMobile = window.innerWidth < 768;
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const updateViewport = () => setIsMobile(window.innerWidth < 768);
+    updateViewport();
+    window.addEventListener("resize", updateViewport);
+    return () => window.removeEventListener("resize", updateViewport);
+  }, []);
   const team = [
     { name: "Avish Minda", image: "/images/team/avi_pic.PNG", role: "Founder", 
       bio: "Avish Minda is a Chartered Accountant with experience across statutory audits, financial planning, IPO advisory, and business development, gained at a reputed Mumbai-based audit firm and a leading global professional services firm.He has worked on audits of large, diversified enterprises, with expertise in financial analysis, internal control evaluation, risk assessment, and IPO-related advisory, along with business development and strategic assignments.As Founder of Swastik Advisors, he combines technical depth with strategic insight and practical execution to deliver advisory solutions that balance compliance and growth, focused on long-term value creation."
@@ -306,9 +316,12 @@ const Leadership = () => {
                   )
                 }
               >
-                <img
+                <Image
                   src={member.image}
                   alt={member.name}
+                  width={400}
+                  height={400}
+                  sizes="144px"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
@@ -336,9 +349,12 @@ const Leadership = () => {
                     "
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <img
+                    <Image
                       src={selectedMember.image}
                       alt={selectedMember.name}
+                      width={400}
+                      height={400}
+                      sizes="112px"
                       className="w-28 h-28 rounded-full mx-auto object-cover mb-4"
                     />
 
@@ -638,14 +654,15 @@ const HomePage = () => (
 );
 
 export default function App() {
+  const pathname = usePathname();
+  const serviceId = pathname.startsWith("/services/")
+    ? pathname.split("/").filter(Boolean).at(-1)
+    : undefined;
+
   return (
-    <BrowserRouter>
+    <>
       <Navbar />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/services" element={<ServicesPage />} />
-        <Route path="/services/:serviceId" element={<ServicesPage />} />
-      </Routes>
-    </BrowserRouter>
+      {pathname.startsWith("/services") ? <ServicesPage serviceId={serviceId} /> : <HomePage />}
+    </>
   );
 }
